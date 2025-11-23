@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Black Box</title>
+  </head>
+  <body class="min-h-screen flex items-center justify-center bg-gray-100">
+    <!-- タイトル画面 -->
+    <div id="titleScreen" class="w-full flex items-center justify-center">
+      <div class="w-full max-w-2xl p-8 bg-white rounded-2xl shadow-2xl">
+        <h1 class="mb-8 text-4xl md:text-6xl text-center font-bold text-gray-800">Black Box</h1>
+        <p class="mb-4 text-xl text-center leading-relaxed text-gray-600">
+          各列から1つずつマスを選んで<br />
+          目標の数字を作り出そう！
+        </p>
+        <p class="mb-8 text-lg text-center text-gray-500">※ 計算は左から順に行われます</p>
+
+        <h2 class="mb-4 text-2xl text-center font-bold text-gray-700">レベルを選択</h2>
+        <div class="grid grid-cols-5 gap-2">
+          <button
+            id="level1Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            1
+          </button>
+          <button
+            id="level2Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            2
+          </button>
+          <button
+            id="level3Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            3
+          </button>
+          <button
+            id="level4Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            4
+          </button>
+          <button
+            id="level5Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            5
+          </button>
+          <button
+            id="level6Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            6
+          </button>
+          <button
+            id="level7Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            7
+          </button>
+          <button
+            id="level8Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            8
+          </button>
+          <button
+            id="level9Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            9
+          </button>
+          <button
+            id="level10Btn"
+            class="py-3 text-lg font-bold text-white bg-gray-800 rounded-xl shadow-md transition-all duration-300 hover:scale-102"
+          >
+            10
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ゲーム画面 -->
+    <div id="gameScreen" class="hidden w-full flex items-center justify-center">
+      <div class="w-full max-w-4xl p-8 bg-white rounded-2xl shadow-2xl">
+        <div class="mb-4 py-2 text-xl text-center font-bold text-white bg-gray-800 rounded-2xl shadow-md">
+          問題 <span id="currentStage">1</span> / <span id="totalStages">3</span>
+        </div>
+
+        <div class="mb-5 grid grid-cols-2 gap-4">
+          <div class="py-4 text-xl text-center font-bold text-white bg-gray-500 rounded-2xl shadow-md">
+            <div class="mb-1">目標</div>
+            <div id="targetNumber" class="text-3xl font-mono">0</div>
+          </div>
+          <div class="py-4 text-xl text-center font-bold text-white bg-gray-500 rounded-2xl shadow-md">
+            <div class="mb-1">現在の結果</div>
+            <div id="currentResult" class="text-3xl font-mono">-</div>
+          </div>
+        </div>
+
+        <div id="gridContainer" class="mb-8 p-2 flex flex-col gap-4 overflow-x-auto">
+          <!-- グリッドはJavaScriptで生成 -->
+        </div>
+
+        <button
+          id="nextStageBtn"
+          class="w-full py-4 text-xl text-center font-bold text-white bg-gray-800 rounded-2xl shadow-md opacity-0 pointer-events-none transition-all duration-300 hover:scale-102"
+        >
+          🎉 正解です！　次へ
+        </button>
+      </div>
+    </div>
+
+    <!-- クリア画面 -->
+    <div id="clearScreen" class="hidden w-full flex items-center justify-center">
+      <div class="w-full max-w-2xl p-8 bg-white rounded-2xl shadow-2xl">
+        <h1 class="mb-8 text-4xl md:text-6xl text-center font-bold text-gray-800">🎉 全問クリア！ 🎉</h1>
+        <p class="mb-8 text-xl text-center leading-relaxed text-gray-600">
+          おめでとうございます！<br />
+          すべての問題をクリアしました！
+        </p>
+        <button
+          id="retryGameBtn"
+          class="w-full py-4 text-2xl font-bold text-white bg-gray-800 rounded-2xl shadow-md transition-all duration-300 hover:scale-102"
+        >
+          タイトルに戻る
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
